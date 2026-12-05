@@ -11,7 +11,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="见己 · RSS" href="/rss.xml">
 
-    <meta name="generator" content="Astro v7.3.2">
+    <meta name="generator" content="Astro v7.4.14">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 
@@ -23,7 +23,9 @@
     <meta property="og:locale" content="zh_CN">
     
     <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="/_astro/BaseLayout.Wc8gumeo.css">
+  <style>.content-filter[data-astro-cid-5vp7pkqo]{font:14px var(--ui);gap:24px;padding:18px 0;display:flex}.content-filter[data-astro-cid-5vp7pkqo][hidden],.filter-empty[data-astro-cid-5vp7pkqo][hidden]{display:none}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo]{color:var(--ink);font:inherit;cursor:pointer;background:0 0;border:0;border-bottom:1px solid #0000;padding:8px 0}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo][aria-pressed=true]{border-bottom-color:var(--ink)}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo]:focus-visible{outline:2px solid var(--ink);outline-offset:5px}.filter-empty[data-astro-cid-5vp7pkqo]{font:16px var(--song);padding:30px 0}[data-filter-item][hidden],.film-section[hidden],.month[hidden],.year[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="/_astro/BaseLayout.CeA8jDYA.css">
 <style>.shelf-nav[data-astro-cid-74w5s26x]{border-bottom:1px solid var(--rule);font:14px var(--ui);gap:28px;padding:20px 0;display:flex}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x]{border-bottom:2px solid #0000;padding-bottom:6px}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x][aria-current=page]{border-bottom-color:var(--ink)}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x]:hover{color:var(--teal)}
 </style>
 <link rel="stylesheet" href="/_astro/CatalogPage.C0KoiV5i.css"></head>
@@ -57,9 +59,12 @@
         </a>
     </nav>
 
+    <details class="mobile-menu" data-astro-cid-fzpbxy5g><summary data-astro-cid-fzpbxy5g>目录</summary><nav aria-label="手机主导航" data-astro-cid-fzpbxy5g><a href="/posts/" data-astro-cid-fzpbxy5g>写作</a><a href="/shelf/" aria-current="page" data-astro-cid-fzpbxy5g>书影音</a><a href="/moments/" data-astro-cid-fzpbxy5g>日常</a><a href="/works/" data-astro-cid-fzpbxy5g>作品</a><a href="/accounts/" data-astro-cid-fzpbxy5g>账号</a><a href="/tags/" data-astro-cid-fzpbxy5g>标签</a><a href="/archive/" data-astro-cid-fzpbxy5g>归档</a><a href="/about/" data-astro-cid-fzpbxy5g>关于</a></nav></details>
     <a class="pill" href="/search/" data-astro-cid-fzpbxy5g>搜索</a>
   </div>
 </header>
+
+<script type="module">var e=document.querySelector(`.mobile-menu`);e?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(e.open=!1,e.querySelector(`summary`)?.focus())}),document.addEventListener(`click`,t=>{e?.open&&!e.contains(t.target)&&(e.open=!1)});</script>
 
     <main id="main">
       
@@ -69,6 +74,7 @@
   <a href="/shelf/" aria-current="page" data-astro-cid-74w5s26x>书籍</a><a href="/films/" data-astro-cid-74w5s26x>影视</a><a href="/music/" data-astro-cid-74w5s26x>音乐</a>
 </nav>
   <div class="summary" data-astro-cid-6g4f4l62><span class="mono dim" data-astro-cid-6g4f4l62>11 本书</span><a href="/shelf/all/" data-astro-cid-6g4f4l62>查看全部书架 →</a></div>
+  
   <section class="book-orbit" aria-label="环绕书架" data-astro-cid-3olaeol3>
   <div class="orbit-stage" data-astro-cid-3olaeol3>
     <div class="orbit-caption" aria-live="polite" aria-atomic="true" data-astro-cid-3olaeol3>
@@ -101,6 +107,7 @@
   </div>
   <div class="orbit-controls" data-astro-cid-3olaeol3><button type="button" class="orbit-motion" aria-pressed="false" hidden data-astro-cid-3olaeol3>播放环绕 ↗</button></div>
 </section>
+
 <script type="module">var e=document.querySelector(`.book-orbit`);if(e){let t=e.querySelector(`.orbit-stage`),n=[...e.querySelectorAll(`.orbit-slot`)],r=e.querySelector(`.orbit-motion`),i=e.querySelector(`.orbit-title`),a=e.querySelector(`.orbit-author`),o=42e3,s=!0,c=!1,l=!1,u=!1,d=[],f=()=>{let t=s&&c&&!l&&!u&&!document.hidden;d.forEach(e=>t?e.play():e.pause()),e.dataset.orbitState=t?`running`:`paused`,r.textContent=s?`暂停环绕 ‖`:`播放环绕 ↗`,r.setAttribute(`aria-pressed`,String(s))},p=()=>{let e=Number(d[0]?.currentTime||0);d.forEach(e=>e.cancel()),d=[];let r=parseFloat(getComputedStyle(t).paddingTop);n.forEach((t,i)=>{let a=i*360/n.length,s=t.animate([{transform:`rotate(${a}deg) translateY(-${r}px)`},{transform:`rotate(${a+360}deg) translateY(-${r}px)`}],{duration:o,iterations:1/0}),c=t.firstElementChild.animate([{transform:`translate(-50%,-50%) rotate(${-a}deg)`},{transform:`translate(-50%,-50%) rotate(${-a-360}deg)`}],{duration:o,iterations:1/0});for(let t of[s,c])t.pause(),t.currentTime=e,d.push(t)}),f()},m=e=>{i.textContent=e.dataset.title,a.textContent=e.dataset.author,i.dataset.editId=a.dataset.editId=e.dataset.id};e.querySelectorAll(`.orbit-book`).forEach(e=>{e.addEventListener(`pointerenter`,t=>{t.pointerType!==`touch`&&(l=!0,m(e),f())}),e.addEventListener(`pointerleave`,()=>{l=!1,f()}),e.addEventListener(`focus`,()=>{u=!0,m(e),f()}),e.addEventListener(`blur`,()=>{u=!1,f()})}),r.hidden=!1,r.addEventListener(`click`,()=>{s=!s,f()}),document.getElementById(`edit-toggle`)?.addEventListener(`click`,()=>{s=!1,f()}),document.addEventListener(`visibilitychange`,f);let h=new ResizeObserver(p);h.observe(t);let g=new IntersectionObserver(e=>{c=e[0].isIntersecting,f()});g.observe(t),window.addEventListener(`pagehide`,()=>{d.forEach(e=>e.cancel()),h.disconnect(),g.disconnect()}),window.addEventListener(`pageshow`,e=>{e.persisted&&(h.observe(t),g.observe(t))})}</script>
  </div>
 

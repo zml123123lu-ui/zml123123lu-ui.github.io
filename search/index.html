@@ -5,26 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>搜索 · 见己</title>
-    <meta name="description" content="在全部文章里搜索。">
+    <meta name="description" content="搜索文章、日常与书影音。">
     <link rel="canonical" href="https://zml123123lu-ui.github.io/search/">
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="见己 · RSS" href="/rss.xml">
 
-    <meta name="generator" content="Astro v7.3.2">
+    <meta name="generator" content="Astro v7.4.14">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="见己">
     <meta property="og:title" content="搜索 · 见己">
-    <meta property="og:description" content="在全部文章里搜索。">
+    <meta property="og:description" content="搜索文章、日常与书影音。">
     <meta property="og:url" content="https://zml123123lu-ui.github.io/search/">
     <meta property="og:locale" content="zh_CN">
     
     <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="/_astro/BaseLayout.Wc8gumeo.css">
-<link rel="stylesheet" href="/_astro/search.Ce5-LFOU.css"></head>
+  <link rel="stylesheet" href="/_astro/BaseLayout.CeA8jDYA.css">
+<style>.hd[data-astro-cid-wp2l4cmv]{border-bottom:1px solid var(--rule);padding:42px 0 30px}h1[data-astro-cid-wp2l4cmv]{font-family:var(--disp);letter-spacing:-.02em;margin-bottom:14px;font-size:clamp(34px,4vw,54px);font-weight:700}.box[data-astro-cid-wp2l4cmv]{min-height:320px;padding:34px 0 10px}.box[data-astro-cid-wp2l4cmv] label[data-astro-cid-wp2l4cmv]{font:14px var(--ui);margin-bottom:16px;display:block}#site-query[data-astro-cid-wp2l4cmv]{border:1px solid var(--rule-strong);background:var(--bg);width:100%;max-width:760px;color:var(--ink);font:16px var(--ui);padding:14px}#search-status[data-astro-cid-wp2l4cmv]{font:13px var(--ui);margin:20px 0}#search-results[data-astro-cid-wp2l4cmv]{max-width:760px;padding:0;list-style:none}#search-results[data-astro-cid-wp2l4cmv] li{border-bottom:1px solid var(--rule);padding:20px 0}#search-results[data-astro-cid-wp2l4cmv] strong{font:500 22px var(--disp)}#search-results[data-astro-cid-wp2l4cmv] p{font:15px/1.8 var(--song);overflow-wrap:anywhere;margin-top:12px}
+</style></head>
 
   <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -55,9 +56,12 @@
         </a>
     </nav>
 
+    <details class="mobile-menu" data-astro-cid-fzpbxy5g><summary data-astro-cid-fzpbxy5g>目录</summary><nav aria-label="手机主导航" data-astro-cid-fzpbxy5g><a href="/posts/" data-astro-cid-fzpbxy5g>写作</a><a href="/shelf/" data-astro-cid-fzpbxy5g>书影音</a><a href="/moments/" data-astro-cid-fzpbxy5g>日常</a><a href="/works/" data-astro-cid-fzpbxy5g>作品</a><a href="/accounts/" data-astro-cid-fzpbxy5g>账号</a><a href="/tags/" data-astro-cid-fzpbxy5g>标签</a><a href="/archive/" data-astro-cid-fzpbxy5g>归档</a><a href="/about/" data-astro-cid-fzpbxy5g>关于</a></nav></details>
     <a class="pill" href="/search/" data-astro-cid-fzpbxy5g>搜索</a>
   </div>
 </header>
+
+<script type="module">var e=document.querySelector(`.mobile-menu`);e?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(e.open=!1,e.querySelector(`summary`)?.focus())}),document.addEventListener(`click`,t=>{e?.open&&!e.contains(t.target)&&(e.open=!1)});</script>
 
     <main id="main">
       
@@ -67,9 +71,9 @@
     </div>
 
     <div class="box" data-astro-cid-wp2l4cmv>
-      <pagefind-config data-astro-cid-wp2l4cmv="true" bundle-path="/pagefind/"></pagefind-config>
-<script type="module" src="/_astro/PagefindConfig.astro_astro_type_script_index_0_lang.BMZE4sqk.js"></script>
-      <pagefind-searchbox data-astro-cid-wp2l4cmv="true"></pagefind-searchbox>
+      <label for="site-query" data-astro-cid-wp2l4cmv>搜索文章、日常与书影音</label>
+      <input id="site-query" type="search" autocomplete="off" placeholder="输入标题或记得的一句话" aria-controls="search-results" data-astro-cid-wp2l4cmv>
+      <p id="search-status" role="status" data-astro-cid-wp2l4cmv></p><ol id="search-results" data-astro-cid-wp2l4cmv></ol><noscript>搜索需要开启 JavaScript，也可以从归档浏览全部记录。</noscript>
     </div>
 
   </div>
@@ -125,3 +129,9 @@ const siteFields = {"identity":{"label":"站点与个人介绍","fields":[["name
 })();</script>
   </body>
 </html>
+
+
+
+
+
+<script type="module">var e=(function(){let e=typeof document<`u`&&document.createElement(`link`).relList;return e&&e.supports&&e.supports(`modulepreload`)?`modulepreload`:`preload`})(),t=function(e){return`/`+e},n={},r={},i=function(e){return e.pathname.endsWith(`.css`)},a=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i},o=function(o,s,c){let l=Promise.resolve();if(s&&s.length>0){let o,u=document.querySelector(`meta[property=csp-nonce]`),d=u?.nonce||u?.getAttribute(`nonce`);function f(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function p(e){return import.meta.resolve?new URL(import.meta.resolve(e)):new URL(e,import.meta.url)}l=f(s.map(s=>{s=t(s,c);let l=p(s),u=i(l);return a(n,l.href,()=>{if(o===void 0){o={all:new Set,styles:new Set};let e=document.getElementsByTagName(`link`);for(let t=e.length-1;t>=0;t--){let n=e[t];o.all.add(n.href),n.rel===`stylesheet`&&o.styles.add(n.href)}}let t=u?o.styles:o.all,n=u?r[l.href]:void 0;if(!n&&t.has(l.href))return;let i=document.createElement(`link`);if(i.rel=u?`stylesheet`:e,u||(i.as=`script`),i.crossOrigin=``,i.href=l.href,d&&i.setAttribute(`nonce`,d),n&&delete r[l.href],n?.isConnected?n.replaceWith(i):document.head.appendChild(i),u)return new Promise((e,t)=>{let n=a=>{i.removeEventListener(`load`,n),i.removeEventListener(`error`,n),a.type===`error`?(r[l.href]=i,t(Error(`Unable to preload CSS for ${l}`))):e(a)};i.addEventListener(`load`,n),i.addEventListener(`error`,n)})})}).filter(e=>e!==void 0))}function u(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return l.then(e=>{for(let t of e||[])t.status===`rejected`&&u(t.reason);return o().catch(u)})},s=document.querySelector(`#site-query`),c=document.querySelector(`#search-results`),l=document.querySelector(`#search-status`),u,d=0,f=e=>e.normalize(`NFKC`).toLocaleLowerCase().replace(/\s+/g,``);s.addEventListener(`input`,async()=>{let e=++d,t=s.value.trim();if(c.replaceChildren(),!t)l.textContent=``;else{l.textContent=`正在查找…`;try{u??=fetch(`/search-index.json`).then(e=>{if(!e.ok)throw Error();return e.json()}).catch(e=>{throw u=void 0,e});let n=await u;if(e!==d)return;let r=n.filter(e=>f(e.title+` `+e.text).includes(f(t))).sort((e,n)=>Number(f(n.title).includes(f(t)))-Number(f(e.title).includes(f(t))));if(!r.length){try{let e=await(await o(()=>import(`/pagefind/pagefind.js`),[])).search(t);r=(await Promise.all(e.results.slice(0,30).map(e=>e.data()))).map(e=>({title:e.meta.title,text:e.excerpt.replace(/<[^>]*>/g,``),url:e.url,kind:`相关内容`}))}catch{}if(e!==d)return}l.textContent=r.length?`找到 ${r.length} 条结果`:`没有找到相关内容。试试另一句话。`;for(let e of r){let n=document.createElement(`li`),r=document.createElement(`a`),i=document.createElement(`strong`),a=document.createElement(`p`);r.href=e.url,i.textContent=e.title;let o=e.text.toLocaleLowerCase().indexOf(t.toLocaleLowerCase()),s=Math.max(0,o-30);a.textContent=e.kind+` · `+(s?`…`:``)+e.text.slice(s,s+140)+(e.text.length>s+140?`…`:``),r.append(i,a),n.append(r),c.append(n)}}catch{e===d&&(l.textContent=`搜索暂时无法加载，请重新输入重试。`)}}});</script>

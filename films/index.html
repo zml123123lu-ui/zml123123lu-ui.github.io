@@ -11,7 +11,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="alternate" type="application/rss+xml" title="见己 · RSS" href="/rss.xml">
 
-    <meta name="generator" content="Astro v7.3.2">
+    <meta name="generator" content="Astro v7.4.14">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
 
@@ -23,7 +23,9 @@
     <meta property="og:locale" content="zh_CN">
     
     <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="/_astro/BaseLayout.Wc8gumeo.css">
+  <style>.content-filter[data-astro-cid-5vp7pkqo]{font:14px var(--ui);gap:24px;padding:18px 0;display:flex}.content-filter[data-astro-cid-5vp7pkqo][hidden],.filter-empty[data-astro-cid-5vp7pkqo][hidden]{display:none}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo]{color:var(--ink);font:inherit;cursor:pointer;background:0 0;border:0;border-bottom:1px solid #0000;padding:8px 0}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo][aria-pressed=true]{border-bottom-color:var(--ink)}.content-filter[data-astro-cid-5vp7pkqo] button[data-astro-cid-5vp7pkqo]:focus-visible{outline:2px solid var(--ink);outline-offset:5px}.filter-empty[data-astro-cid-5vp7pkqo]{font:16px var(--song);padding:30px 0}[data-filter-item][hidden],.film-section[hidden],.month[hidden],.year[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="/_astro/BaseLayout.CeA8jDYA.css">
 <style>.shelf-nav[data-astro-cid-74w5s26x]{border-bottom:1px solid var(--rule);font:14px var(--ui);gap:28px;padding:20px 0;display:flex}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x]{border-bottom:2px solid #0000;padding-bottom:6px}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x][aria-current=page]{border-bottom-color:var(--ink)}.shelf-nav[data-astro-cid-74w5s26x] a[data-astro-cid-74w5s26x]:hover{color:var(--teal)}
 </style>
 <link rel="stylesheet" href="/_astro/CatalogPage.C0KoiV5i.css"></head>
@@ -57,9 +59,12 @@
         </a>
     </nav>
 
+    <details class="mobile-menu" data-astro-cid-fzpbxy5g><summary data-astro-cid-fzpbxy5g>目录</summary><nav aria-label="手机主导航" data-astro-cid-fzpbxy5g><a href="/posts/" data-astro-cid-fzpbxy5g>写作</a><a href="/shelf/" aria-current="page" data-astro-cid-fzpbxy5g>书影音</a><a href="/moments/" data-astro-cid-fzpbxy5g>日常</a><a href="/works/" data-astro-cid-fzpbxy5g>作品</a><a href="/accounts/" data-astro-cid-fzpbxy5g>账号</a><a href="/tags/" data-astro-cid-fzpbxy5g>标签</a><a href="/archive/" data-astro-cid-fzpbxy5g>归档</a><a href="/about/" data-astro-cid-fzpbxy5g>关于</a></nav></details>
     <a class="pill" href="/search/" data-astro-cid-fzpbxy5g>搜索</a>
   </div>
 </header>
+
+<script type="module">var e=document.querySelector(`.mobile-menu`);e?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(e.open=!1,e.querySelector(`summary`)?.focus())}),document.addEventListener(`click`,t=>{e?.open&&!e.contains(t.target)&&(e.open=!1)});</script>
 
     <main id="main">
       
@@ -69,39 +74,42 @@
   <a href="/shelf/" data-astro-cid-74w5s26x>书籍</a><a href="/films/" aria-current="page" data-astro-cid-74w5s26x>影视</a><a href="/music/" data-astro-cid-74w5s26x>音乐</a>
 </nav>
   
+  <nav class="content-filter" data-mode="reviews" aria-label="感受筛选" hidden data-astro-cid-5vp7pkqo><button type="button" data-filter="all" aria-pressed="true" data-astro-cid-5vp7pkqo>全部</button><button type="button" data-filter="notes" aria-pressed="false" data-astro-cid-5vp7pkqo>已写感受</button></nav>
+<p class="filter-empty" hidden data-astro-cid-5vp7pkqo>还没有写下感受。</p>
+<script type="module">var e=document.querySelector(`.content-filter`);if(e){let t=[...e.querySelectorAll(`button`)],n=()=>{let e=new URL(location.href).searchParams.get(`filter`)||`all`,n=t.some(t=>t.dataset.filter===e)?e:`all`;t.forEach(e=>e.setAttribute(`aria-pressed`,String(e.dataset.filter===n)));let r=[...document.querySelectorAll(`[data-filter-item]`)];r.forEach(e=>e.hidden=n!==`all`&&(n===`notes`?e.dataset.hasNote!==`true`:e.dataset.filterItem!==n)),document.querySelectorAll(`.film-section,.month,.year`).forEach(e=>e.hidden=![...e.querySelectorAll(`[data-filter-item]`)].some(e=>!e.hidden)),document.querySelectorAll(`.year`).forEach(e=>{let t=[...e.querySelectorAll(`[data-filter-item]`)].filter(e=>!e.hidden);t.forEach((e,t)=>e.classList.toggle(`right`,t%2==1));let n=e.querySelector(`h2 span`);n&&(n.textContent=`${t.length} 条`)});let i=document.querySelector(`.filter-empty`);i&&(i.hidden=r.some(e=>!e.hidden)),document.dispatchEvent(new Event(`catalogfilter`))};t.forEach(e=>e.onclick=()=>{let t=new URL(location.href);e.dataset.filter===`all`?t.searchParams.delete(`filter`):t.searchParams.set(`filter`,e.dataset.filter),history.pushState({},``,t),n()}),addEventListener(`popstate`,n),e.hidden=!1,n(),document.addEventListener(`click`,e=>{let t=e.target.closest(`a.entry`);if(t&&/^\/(shelf|films)\//.test(t.pathname))try{sessionStorage.setItem(`jianji:return:`+t.pathname,location.pathname+location.search+`#`+t.id)}catch{}})}</script>
   <section class="film-section" data-astro-cid-6g4f4l62>
    
    <div class="film-reel" data-astro-cid-ecqpwmux>
  <header class="group-heading" data-astro-cid-ecqpwmux><h2 data-astro-cid-ecqpwmux>我最爱的电影</h2><button type="button" class="reel-toggle" aria-pressed="false" hidden data-astro-cid-ecqpwmux>播放动画</button></header>
- <div class="entries films" data-astro-cid-ecqpwmux><a class="entry" id="douban-24733428" href="/films/douban-24733428/" aria-label="心灵奇旅，2020，查看我的感受" data-astro-cid-ecqpwmux="true">
+ <div class="entries films" data-astro-cid-ecqpwmux><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-24733428" href="/films/douban-24733428/" aria-label="心灵奇旅，2020，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/24733428.jpg" alt="心灵奇旅封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>01</span><span class="back-name" data-astro-cid-ecqpwmux>心灵奇旅</span><span class="back-year" data-astro-cid-ecqpwmux>2020</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / CINEMA</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-24733428" data-edit-field="title" data-astro-cid-ecqpwmux>心灵奇旅</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-24733428" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2020</p></a><a class="entry" id="douban-1889243" href="/films/douban-1889243/" aria-label="星际穿越，2014，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-24733428" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2020</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-1889243" href="/films/douban-1889243/" aria-label="星际穿越，2014，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/1889243.jpg" alt="星际穿越封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>02</span><span class="back-name" data-astro-cid-ecqpwmux>星际穿越</span><span class="back-year" data-astro-cid-ecqpwmux>2014</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / CINEMA</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-1889243" data-edit-field="title" data-astro-cid-ecqpwmux>星际穿越</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-1889243" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2014</p></a><a class="entry" id="douban-35010610" href="/films/douban-35010610/" aria-label="挽救计划，2026，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-1889243" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2014</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-35010610" href="/films/douban-35010610/" aria-label="挽救计划，2026，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/35010610.jpg" alt="挽救计划封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>03</span><span class="back-name" data-astro-cid-ecqpwmux>挽救计划</span><span class="back-year" data-astro-cid-ecqpwmux>2026</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / CINEMA</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-35010610" data-edit-field="title" data-astro-cid-ecqpwmux>挽救计划</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-35010610" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2026</p></a><a class="entry" id="douban-27060077" href="/films/douban-27060077/" aria-label="绿皮书，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-35010610" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2026</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-27060077" href="/films/douban-27060077/" aria-label="绿皮书，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/27060077.jpg" alt="绿皮书封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>04</span><span class="back-name" data-astro-cid-ecqpwmux>绿皮书</span><span class="back-year" data-astro-cid-ecqpwmux>2018</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / CINEMA</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-27060077" data-edit-field="title" data-astro-cid-ecqpwmux>绿皮书</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-27060077" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a class="entry" id="douban-1291839" href="/films/douban-1291839/" aria-label="银翼杀手，1982，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-27060077" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a data-filter-item="reviews" data-has-note="true" class="entry" id="douban-1291839" href="/films/douban-1291839/" aria-label="银翼杀手，1982，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/1291839.png" alt="银翼杀手封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>05</span><span class="back-name" data-astro-cid-ecqpwmux>银翼杀手</span><span class="back-year" data-astro-cid-ecqpwmux>1982</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / CINEMA</span></div>
@@ -110,39 +118,40 @@
    <h3 data-edit-kind="films" data-edit-id="douban-1291839" data-edit-field="title" data-astro-cid-ecqpwmux>银翼杀手</h3>
    <p class="subtitle" data-edit-kind="films" data-edit-id="douban-1291839" data-edit-field="subtitle" data-astro-cid-ecqpwmux>1982</p></a></div>
 </div>
-<script type="module">for(let e of document.querySelectorAll(`.film-reel`)){let t=e.querySelector(`.reel-toggle`),n=!0,r=!1,i=Array.from(e.querySelectorAll(`.entry`)).map((e,t)=>{let n=e.querySelector(`.poster-object`).animate([{transform:`translateY(0) rotateX(7deg) rotateY(-16deg) rotateZ(-2deg)`,offset:0},{transform:`translateY(-5px) rotateX(-5deg) rotateY(8deg) rotateZ(1deg)`,offset:.18},{transform:`translateY(-8px) rotateX(12deg) rotateY(160deg) rotateZ(3deg)`,offset:.46},{transform:`translateY(0) rotateX(7deg) rotateY(184deg) rotateZ(-1deg)`,offset:.64},{transform:`translateY(6px) rotateX(-7deg) rotateY(328deg) rotateZ(-3deg)`,offset:.9},{transform:`translateY(0) rotateX(7deg) rotateY(344deg) rotateZ(-2deg)`,offset:1}],{duration:16e3,iterations:1/0,easing:`linear`}),r=e.querySelector(`.reflection`).animate([{transform:`translateX(-70%)`,opacity:0},{transform:`translateX(70%)`,opacity:.8},{transform:`translateX(110%)`,opacity:0}],{duration:8e3,iterations:1/0}),i=[`.poster-front`,`.poster-back`].map((t,n)=>e.querySelector(t).animate([{opacity:1-n,offset:0},{opacity:1-n,offset:.331},{opacity:n,offset:.3311},{opacity:n,offset:.7952},{opacity:1-n,offset:.7953},{opacity:1-n,offset:1}],{duration:16e3,iterations:1/0}));for(let e of[n,...i])e.pause(),e.currentTime=t*550;return r.pause(),{entry:e,turn:n,shine:r,faces:i}}),a=()=>{let e=document.body.classList.contains(`editing-page`);i.forEach(({entry:t,turn:i,shine:a,faces:o})=>{let s=n&&r&&!document.hidden&&!e&&!t.matches(`:hover,:focus-within`);for(let e of[i,a,...o])s?e.play():e.pause()}),t.textContent=n?`暂停动画`:`播放动画`,t.setAttribute(`aria-pressed`,String(n))};t.hidden=!1,t.addEventListener(`click`,()=>{n=!n,a()});for(let t of[`pointerover`,`pointerout`,`focusin`,`focusout`])e.addEventListener(t,()=>queueMicrotask(a));document.addEventListener(`visibilitychange`,a),new IntersectionObserver(([e])=>{r=e.isIntersecting,a()}).observe(e),new MutationObserver(a).observe(document.body,{attributes:!0,attributeFilter:[`class`]}),window.addEventListener(`pagehide`,()=>i.forEach(({turn:e,shine:t,faces:n})=>{for(let r of[e,t,...n])r.pause()})),window.addEventListener(`pageshow`,a),a()}</script></section><section class="film-section" data-astro-cid-6g4f4l62>
+
+<script type="module">for(let e of document.querySelectorAll(`.film-reel`)){let t=e.querySelector(`.reel-toggle`),n=!0,r=!1,i=Array.from(e.querySelectorAll(`.entry`)).map((e,t)=>{let n=e.querySelector(`.poster-object`).animate([{transform:`translateY(0) rotateX(7deg) rotateY(-16deg) rotateZ(-2deg)`,offset:0},{transform:`translateY(-5px) rotateX(-5deg) rotateY(8deg) rotateZ(1deg)`,offset:.18},{transform:`translateY(-8px) rotateX(12deg) rotateY(160deg) rotateZ(3deg)`,offset:.46},{transform:`translateY(0) rotateX(7deg) rotateY(184deg) rotateZ(-1deg)`,offset:.64},{transform:`translateY(6px) rotateX(-7deg) rotateY(328deg) rotateZ(-3deg)`,offset:.9},{transform:`translateY(0) rotateX(7deg) rotateY(344deg) rotateZ(-2deg)`,offset:1}],{duration:16e3,iterations:1/0,easing:`linear`}),r=e.querySelector(`.reflection`).animate([{transform:`translateX(-70%)`,opacity:0},{transform:`translateX(70%)`,opacity:.8},{transform:`translateX(110%)`,opacity:0}],{duration:8e3,iterations:1/0}),i=[`.poster-front`,`.poster-back`].map((t,n)=>e.querySelector(t).animate([{opacity:1-n,offset:0},{opacity:1-n,offset:.331},{opacity:n,offset:.3311},{opacity:n,offset:.7952},{opacity:1-n,offset:.7953},{opacity:1-n,offset:1}],{duration:16e3,iterations:1/0}));for(let e of[n,...i])e.pause(),e.currentTime=t*550;return r.pause(),{entry:e,turn:n,shine:r,faces:i}}),a=()=>{let e=document.body.classList.contains(`editing-page`);i.forEach(({entry:t,turn:i,shine:a,faces:o})=>{let s=!t.hidden&&n&&r&&!document.hidden&&!e&&!t.matches(`:hover,:focus-within`);for(let e of[i,a,...o])s?e.play():e.pause()}),t.textContent=n?`暂停动画`:`播放动画`,t.setAttribute(`aria-pressed`,String(n))};document.addEventListener(`catalogfilter`,a),t.hidden=!1,t.addEventListener(`click`,()=>{n=!n,a()});for(let t of[`pointerover`,`pointerout`,`focusin`,`focusout`])e.addEventListener(t,()=>queueMicrotask(a));document.addEventListener(`visibilitychange`,a),new IntersectionObserver(([e])=>{r=e.isIntersecting,a()}).observe(e),new MutationObserver(a).observe(document.body,{attributes:!0,attributeFilter:[`class`]}),window.addEventListener(`pagehide`,()=>i.forEach(({turn:e,shine:t,faces:n})=>{for(let r of[e,t,...n])r.pause()})),window.addEventListener(`pageshow`,a),a()}</script></section><section class="film-section" data-astro-cid-6g4f4l62>
    
    <div class="film-reel" data-astro-cid-ecqpwmux>
  <header class="group-heading" data-astro-cid-ecqpwmux><h2 data-astro-cid-ecqpwmux>我最爱的电视剧</h2><button type="button" class="reel-toggle" aria-pressed="false" hidden data-astro-cid-ecqpwmux>播放动画</button></header>
- <div class="entries films" data-astro-cid-ecqpwmux><a class="entry" id="douban-27140017" href="/films/douban-27140017/" aria-label="非自然死亡，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
+ <div class="entries films" data-astro-cid-ecqpwmux><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-27140017" href="/films/douban-27140017/" aria-label="非自然死亡，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/27140017.jpg" alt="非自然死亡封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>01</span><span class="back-name" data-astro-cid-ecqpwmux>非自然死亡</span><span class="back-year" data-astro-cid-ecqpwmux>2018</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / TV SERIES</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-27140017" data-edit-field="title" data-astro-cid-ecqpwmux>非自然死亡</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-27140017" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a class="entry" id="douban-36156235" href="/films/douban-36156235/" aria-label="重启人生，2023，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-27140017" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-36156235" href="/films/douban-36156235/" aria-label="重启人生，2023，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/36156235.jpg" alt="重启人生封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>02</span><span class="back-name" data-astro-cid-ecqpwmux>重启人生</span><span class="back-year" data-astro-cid-ecqpwmux>2023</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / TV SERIES</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-36156235" data-edit-field="title" data-astro-cid-ecqpwmux>重启人生</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-36156235" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2023</p></a><a class="entry" id="douban-35358556" href="/films/douban-35358556/" aria-label="短剧开始啦，2021，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-36156235" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2023</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-35358556" href="/films/douban-35358556/" aria-label="短剧开始啦，2021，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/35358556.jpg" alt="短剧开始啦封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>03</span><span class="back-name" data-astro-cid-ecqpwmux>短剧开始啦</span><span class="back-year" data-astro-cid-ecqpwmux>2021</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / TV SERIES</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-35358556" data-edit-field="title" data-astro-cid-ecqpwmux>短剧开始啦</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-35358556" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2021</p></a><a class="entry" id="douban-37113482" href="/films/douban-37113482/" aria-label="吃饱睡足等幸福，2025，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-35358556" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2021</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-37113482" href="/films/douban-37113482/" aria-label="吃饱睡足等幸福，2025，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/37113482.jpg" alt="吃饱睡足等幸福封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>04</span><span class="back-name" data-astro-cid-ecqpwmux>吃饱睡足等幸福</span><span class="back-year" data-astro-cid-ecqpwmux>2025</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / TV SERIES</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-37113482" data-edit-field="title" data-astro-cid-ecqpwmux>吃饱睡足等幸福</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-37113482" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2025</p></a><a class="entry" id="douban-26689409" href="/films/douban-26689409/" aria-label="我的家里空无一物，2016，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-37113482" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2025</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-26689409" href="/films/douban-26689409/" aria-label="我的家里空无一物，2016，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/26689409.jpg" alt="我的家里空无一物封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>05</span><span class="back-name" data-astro-cid-ecqpwmux>我的家里空无一物</span><span class="back-year" data-astro-cid-ecqpwmux>2016</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / TV SERIES</span></div>
@@ -151,18 +160,19 @@
    <h3 data-edit-kind="films" data-edit-id="douban-26689409" data-edit-field="title" data-astro-cid-ecqpwmux>我的家里空无一物</h3>
    <p class="subtitle" data-edit-kind="films" data-edit-id="douban-26689409" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2016</p></a></div>
 </div>
+
 </section><section class="film-section" data-astro-cid-6g4f4l62>
    
    <div class="film-reel" data-astro-cid-ecqpwmux>
  <header class="group-heading" data-astro-cid-ecqpwmux><h2 data-astro-cid-ecqpwmux>我最爱的番</h2><button type="button" class="reel-toggle" aria-pressed="false" hidden data-astro-cid-ecqpwmux>播放动画</button></header>
- <div class="entries films" data-astro-cid-ecqpwmux><a class="entry" id="douban-26805209" href="/films/douban-26805209/" aria-label="紫罗兰的永恒花园，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
+ <div class="entries films" data-astro-cid-ecqpwmux><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-26805209" href="/films/douban-26805209/" aria-label="紫罗兰的永恒花园，2018，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/26805209.jpg" alt="紫罗兰的永恒花园封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>01</span><span class="back-name" data-astro-cid-ecqpwmux>紫罗兰的永恒花园</span><span class="back-year" data-astro-cid-ecqpwmux>2018</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / ANIME</span></div>
     <span class="poster-edge left" aria-hidden="true" data-astro-cid-ecqpwmux></span><span class="poster-edge right" aria-hidden="true" data-astro-cid-ecqpwmux></span>
    </div></div>
    <h3 data-edit-kind="films" data-edit-id="douban-26805209" data-edit-field="title" data-astro-cid-ecqpwmux>紫罗兰的永恒花园</h3>
-   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-26805209" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a class="entry" id="douban-26677934" href="/films/douban-26677934/" aria-label="灵能百分百，2016，查看我的感受" data-astro-cid-ecqpwmux="true">
+   <p class="subtitle" data-edit-kind="films" data-edit-id="douban-26805209" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2018</p></a><a data-filter-item="reviews" data-has-note="false" class="entry" id="douban-26677934" href="/films/douban-26677934/" aria-label="灵能百分百，2016，查看我的感受" data-astro-cid-ecqpwmux="true">
    <div class="poster-stage" data-astro-cid-ecqpwmux><div class="poster-object" data-astro-cid-ecqpwmux>
     <div class="poster-front" data-astro-cid-ecqpwmux><img class="cover" src="/film-posters/26677934.jpg" alt="灵能百分百封面" loading="lazy" referrerpolicy="no-referrer" data-astro-cid-ecqpwmux><span class="reflection" aria-hidden="true" data-astro-cid-ecqpwmux></span></div>
     <div class="poster-back" aria-hidden="true" data-astro-cid-ecqpwmux><span class="back-index" data-astro-cid-ecqpwmux>02</span><span class="back-name" data-astro-cid-ecqpwmux>灵能百分百</span><span class="back-year" data-astro-cid-ecqpwmux>2016</span><span class="back-sign" data-astro-cid-ecqpwmux>JIANJI / ANIME</span></div>
@@ -171,6 +181,7 @@
    <h3 data-edit-kind="films" data-edit-id="douban-26677934" data-edit-field="title" data-astro-cid-ecqpwmux>灵能百分百</h3>
    <p class="subtitle" data-edit-kind="films" data-edit-id="douban-26677934" data-edit-field="subtitle" data-astro-cid-ecqpwmux>2016</p></a></div>
 </div>
+
 </section>
  </div>
 
