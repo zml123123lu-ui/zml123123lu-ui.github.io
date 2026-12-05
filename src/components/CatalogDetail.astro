@@ -29,6 +29,9 @@ const paragraphs = (item.note || '').trim().split(/\n\s*\n/).filter(Boolean);
   <a class="back return" href={`${back}#${item.id}`}>← 返回{label}</a>
  </div>
 </BaseLayout>
+<script>
+try{const source=sessionStorage.getItem('jianji:return:'+location.pathname);if(source){const url=new URL(source,location.origin);if(url.origin===location.origin&&['/shelf/all/','/films/'].includes(url.pathname))document.querySelectorAll<HTMLAnchorElement>('.review-page a.back').forEach(a=>a.href=url.pathname+url.search+url.hash)}}catch{}
+</script>
 <style>
 .review-page{padding-block:30px 60px}
 .back{font:13px var(--ui);text-underline-offset:5px}

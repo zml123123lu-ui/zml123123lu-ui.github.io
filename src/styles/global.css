@@ -432,3 +432,5 @@ button {
 
 .btn--solid:hover { background: var(--ink-72); border-color: var(--ink-72); color: var(--bg); }
 .prose pre.astro-code span { color: var(--ink) !important; }
+
+.prose video{display:block;max-width:100%;height:auto;margin:28px auto;}

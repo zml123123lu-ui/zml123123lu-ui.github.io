@@ -5,18 +5,19 @@
  * 配置里带了 forceLanguage: 'zh' —— 不加这个参数，中文会被逐字拆开建索引。
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro';
+
 ---
 
-<BaseLayout title="搜索" section="搜索" description="在全部文章里搜索。">
+<BaseLayout title="搜索" section="搜索" description="搜索文章、日常与书影音。">
   <div class="wrap">
     <div class="hd">
       <h1>搜索</h1>
     </div>
 
     <div class="box">
-      <PagefindConfig />
-      <pagefind-searchbox></pagefind-searchbox>
+      <label for="site-query">搜索文章、日常与书影音</label>
+      <input id="site-query" type="search" autocomplete="off" placeholder="输入标题或记得的一句话" aria-controls="search-results" />
+      <p id="search-status" role="status"></p><ol id="search-results"></ol><noscript>搜索需要开启 JavaScript，也可以从归档浏览全部记录。</noscript>
     </div>
 
   </div>
@@ -43,108 +44,29 @@ import PagefindConfig from 'astro-pagefind/components/PagefindConfig.astro';
 
 </style>
 
-<style is:global>
-  /*
-   * Pagefind 组件 UI 的默认外观是圆角 + 蓝色焦点环，和这套「发丝线 + 直角 +
-   * 荧光黄」冲突。它用的是普通 DOM（不是 shadow DOM），所以能直接改，
-   * 但组件自带的 CSS 在打包顺序上排在我们后面，因此：
-   *   1. 选择器要加 pagefind-searchbox 前缀提高权重
-   *   2. 只在外观属性（圆角/边框/底色/颜色/字族/焦点）上用 !important
-   *
-   * ⚠️ 绝对不要覆盖 padding。输入框内部给放大镜图标留了固定位置，
-   * 一旦用 !important 改掉 padding，图标就会和占位文字叠在一起。
-   */
-  pagefind-searchbox,
-  pagefind-config {
-    /* 组件自己声明的变量（它的公开定制接口，优先走这条） */
-    --pagefind-ui-scale: 1;
-    --pagefind-ui-primary: var(--ink);
-    --pagefind-ui-text: var(--ink);
-    --pagefind-ui-background: var(--bg);
-    --pagefind-ui-border: var(--rule);
-    --pagefind-ui-tag: var(--wash);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: 0;
-    --pagefind-ui-font: var(--ui);
 
-    display: block;
-    width: 100%;
-    max-width: 760px;
-  }
 
-  pagefind-searchbox .pf-searchbox,
-  pagefind-searchbox .pf-searchbox-input-wrapper {
-    width: 100%;
+<script>
+const input=document.querySelector<HTMLInputElement>('#site-query')!;
+const list=document.querySelector<HTMLOListElement>('#search-results')!;
+const status=document.querySelector<HTMLElement>('#search-status')!;
+let indexPromise:Promise<any[]>|undefined,sequence=0;
+const normalize=(text:string)=>text.normalize('NFKC').toLocaleLowerCase().replace(/\s+/g,'');
+input.addEventListener('input',async()=>{
+ const current=++sequence,q=input.value.trim();list.replaceChildren();if(!q){status.textContent='';return}status.textContent='正在查找…';
+ try{
+  indexPromise??=fetch('/search-index.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{indexPromise=undefined;throw e});
+  const index=await indexPromise;if(current!==sequence)return;
+  let matches=index.filter(e=>normalize(e.title+' '+e.text).includes(normalize(q))).sort((a,b)=>Number(normalize(b.title).includes(normalize(q)))-Number(normalize(a.title).includes(normalize(q))));
+  if(!matches.length){
+   try{const pagefind=await import(/* @vite-ignore */ '/pagefind/pagefind.js');const found=await pagefind.search(q);const values=await Promise.all(found.results.slice(0,30).map((r:any)=>r.data()));matches=values.map((r:any)=>({title:r.meta.title,text:r.excerpt.replace(/<[^>]*>/g,''),url:r.url,kind:'相关内容'}));}catch{}
+   if(current!==sequence)return;
   }
-
-  pagefind-searchbox .pf-searchbox-input {
-    width: 100%;
-    font-family: var(--mono) !important;
-    font-size: 13.5px !important;
-    letter-spacing: 0.02em;
-    border-radius: 0 !important;
-    border: 1px solid var(--rule-strong) !important;
-    background: var(--bg) !important;
-    color: var(--ink) !important;
-  }
-  pagefind-searchbox .pf-searchbox-input::placeholder {
-    color: var(--ink-38) !important;
-  }
-  pagefind-searchbox .pf-searchbox-input:focus,
-  pagefind-searchbox .pf-searchbox-input:focus-visible {
-    outline: none !important;
-    border-color: var(--ink) !important;
-    box-shadow: 0 0 0 3px var(--yellow) !important;
-  }
-
-  /* ⌘K 徽标 */
-  pagefind-searchbox .pf-trigger-key {
-    border-radius: 0 !important;
-    border-color: var(--rule) !important;
-    background: var(--wash) !important;
-    color: var(--ink-38) !important;
-    font-family: var(--mono) !important;
-  }
-
-  /* 结果下拉：直角 + 发丝线，去掉默认投影 */
-  pagefind-searchbox .pf-searchbox-dropdown,
-  pagefind-searchbox .pf-searchbox-results,
-  pagefind-searchbox .pf-searchbox-footer {
-    border-radius: 0 !important;
-    border: 1px solid var(--rule) !important;
-    background: var(--bg) !important;
-    font-family: var(--song) !important;
-    box-shadow: none !important;
-  }
-  pagefind-searchbox .pf-searchbox-results > * {
-    border-radius: 0 !important;
-    border-bottom: 1px solid var(--rule) !important;
-  }
-  pagefind-searchbox .pf-searchbox-results > *:last-child {
-    border-bottom: 0 !important;
-  }
-  pagefind-searchbox .pf-searchbox-results mark,
-  pagefind-searchbox .pf-searchbox-results em {
-    background: var(--yellow) !important;
-    color: var(--on-light) !important;
-    border-radius: 0 !important;
-    font-style: normal !important;
-  }
-  pagefind-searchbox .pf-searchbox-footer-key {
-    border-radius: 0 !important;
-    border-color: var(--rule) !important;
-    background: var(--wash) !important;
-    font-family: var(--mono) !important;
-  }
-  pagefind-searchbox .pf-searchbox-status {
-    font-family: var(--mono) !important;
-    font-size: 11px !important;
-    color: var(--ink-38) !important;
-  }
-  /* 结果里的标题给一点字重，摘要用宋体 */
-  pagefind-searchbox .pf-searchbox-results :is(h3, h4, strong, b) {
-    font-family: var(--disp) !important;
-    font-weight: 600 !important;
-    color: var(--ink) !important;
-  }
+  status.textContent=matches.length?`找到 ${matches.length} 条结果`:'没有找到相关内容。试试另一句话。';
+  for(const entry of matches){const li=document.createElement('li'),a=document.createElement('a'),title=document.createElement('strong'),description=document.createElement('p');a.href=entry.url;title.textContent=entry.title;const at=entry.text.toLocaleLowerCase().indexOf(q.toLocaleLowerCase());const start=Math.max(0,at-30);description.textContent=entry.kind+' · '+(start?'…':'')+entry.text.slice(start,start+140)+(entry.text.length>start+140?'…':'');a.append(title,description);li.append(a);list.append(li)}
+ }catch{if(current===sequence)status.textContent='搜索暂时无法加载，请重新输入重试。'}
+});
+</script>
+<style>
+.box label{display:block;font:14px var(--ui);margin-bottom:16px}#site-query{width:100%;max-width:760px;padding:14px;border:1px solid var(--rule-strong);background:var(--bg);color:var(--ink);font:16px var(--ui)}#search-status{margin:20px 0;font:13px var(--ui)}#search-results{list-style:none;padding:0;max-width:760px}#search-results :global(li){border-bottom:1px solid var(--rule);padding:20px 0}#search-results :global(strong){font:500 22px var(--disp)}#search-results :global(p){font:15px/1.8 var(--song);margin-top:12px;overflow-wrap:anywhere}
 </style>

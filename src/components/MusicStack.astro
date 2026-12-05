@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { songPage } from '../utils/netease';
 interface Props {
   tracks: { id: string; title: string; artist: string; href?: string; cover?: string }[];
@@ -9,6 +9,7 @@ interface Props {
   tones?: Record<string, string>;
 }
 const { tracks, covers = {}, tones = {}, initialIndex = 1, label = "横向唱片架" } = Astro.props;
+const images = await Promise.all(tracks.map(async track=>{const image=covers[`../assets/covers/${track.id}.jpg`]?.default;return track.cover || (image ? (await getImage({src:image,width:560,height:560,format:'webp'})).src : '');}));
 const initial = Math.max(0, Math.min(initialIndex, tracks.length - 1));
 ---
 <div class="music-stack" data-initial={initial} data-stack-label={label}>
@@ -21,7 +22,7 @@ const initial = Math.max(0, Math.min(initialIndex, tracks.length - 1));
           <li class="album-slot" style={`transform:translate3d(calc(-50% + ${Math.sign(d) * (Math.min(Math.abs(d), 1) * 250 + Math.max(Math.abs(d) - 1, 0) * 72)}px),-50%,${-Math.abs(d) * 110}px) rotateY(${-Math.sign(d) * 70}deg)`}>
             <a class="album" href={track.href ?? songPage(track.id)} aria-label={`${track.title}${track.artist ? ` · ${track.artist}` : ''}，${track.href ? "阅读专辑感受" : "在网易云打开"}`} aria-current={i === initial ? 'true' : undefined} data-title={track.title} data-artist={track.artist} style={`--c:${tones[track.id] ?? '#363636'}`} draggable="false">
               <span class="record-disc" aria-hidden="true"><span class="record-label"></span></span>
-              <span class="album-art">{track.cover ? <img src={track.cover} width="560" height="560" alt="" draggable="false" loading="lazy" /> : image ? <Image src={image} width={560} height={560} format="webp" alt="" loading="eager" draggable="false" /> : <span class="missing-cover">{track.title}</span>}</span>
+              <span class="album-art">{images[i] ? <><img src={Math.abs(d)<=3?images[i]:undefined} data-src={images[i]} width="560" height="560" alt="" draggable="false" /><noscript><img src={images[i]} width="560" height="560" alt="" /></noscript></> : <span class="missing-cover">{track.title}</span>}</span>
               <span class="album-edge edge-left" aria-hidden="true">{track.title} · {track.artist}</span>
               <span class="album-edge edge-right" aria-hidden="true">{track.title} · {track.artist}</span>
             </a>
@@ -63,6 +64,7 @@ const initial = Math.max(0, Math.min(initialIndex, tracks.length - 1));
 
     const paint = () => {
       entries.forEach(({ slot, disc }, i) => {
+        if(Math.abs(i-position)<=4){const image=slot.querySelector<HTMLImageElement>('img[data-src]');if(image&&!image.getAttribute('src'))image.src=image.dataset.src!;}
         const d = i - position;
         const distance = Math.abs(d);
         // 长歌单仅绘制附近唱片，避免上百张封面挤在远处并持续合成。

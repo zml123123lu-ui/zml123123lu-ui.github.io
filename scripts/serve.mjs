@@ -1,3 +1,4 @@
+import { bodyOf } from './request-body.mjs';
 import { readDashboard, saveManagedContent } from './content-manager.mjs';
 import { readBookCover as readCachedAsset } from './book-cover-reader.mjs';
 import http from 'node:http';
@@ -13,18 +14,10 @@ const token = randomBytes(32).toString('hex');
 const drafts = new Map();
 let importing = false;
 const dist = path.join(ROOT, 'dist');
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.webm': 'video/webm', '.wasm': 'application/wasm' };
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.webm': 'video/webm', '.wasm': 'application/wasm' };
 function sendJSON(response, status, data) {
   response.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
   response.end(JSON.stringify(data));
-}
-async function bodyOf(request, limit = 8192) {
-  let body = '';
-  for await (const chunk of request) {
-    body += chunk;
-    if (Buffer.byteLength(body) > limit) throw new Error('提交的内容过大，请减少文字后重试。');
-  }
-  try { return JSON.parse(body); } catch { throw new Error('提交内容格式不正确。'); }
 }
 const server = http.createServer(async (request, response) => {
   try {
@@ -34,12 +27,12 @@ const server = http.createServer(async (request, response) => {
       if (url.pathname === '/api/music/status' && request.method === 'GET') return sendJSON(response, 200, { available: true, token });
       if (url.pathname === '/api/content' && request.method === 'GET') {
         if(request.headers['x-music-token'] !== token) return sendJSON(response,403,{error:'请从本机管理页打开。'});
-        return sendJSON(response,200,await readDashboard());
+        return sendJSON(response,200,await readDashboard(undefined,{tolerant:true}));
       }
       if (request.method !== 'POST') return sendJSON(response, 405, { error: '不支持的操作。' });
       if (request.headers.origin !== `http://${request.headers.host}` || request.headers['x-music-token'] !== token || request.headers['content-type']?.split(';')[0] !== 'application/json') return sendJSON(response, 403, { error: '请从本机网页打开编辑或导入窗口。' });
       if (importing) return sendJSON(response, 409, { error: '正在更新内容，请等待当前操作完成。' });
-      const body = await bodyOf(request, url.pathname === '/api/content/upload' ? 14_100_000 : url.pathname === '/api/content/save' ? 300000 : 8192);
+      const body = await bodyOf(request, url.pathname === '/api/content/upload' ? 14_100_000 : url.pathname === '/api/content/save' ? 1_000_000 : 8192);
       if(url.pathname === '/api/content/upload'){
         if(importing)return sendJSON(response,409,{error:'正在更新内容，请稍后重试。'});
         importing=true;try{return sendJSON(response,200,await uploadPersonalImage(body,{root:ROOT}))}finally{importing=false}
@@ -87,6 +80,12 @@ const server = http.createServer(async (request, response) => {
     // 保留关键资源字节，避免 iCloud 再次回收后整页丢失样式。
     const cacheAsset = isBookCover || (pathname.startsWith('/_astro/') && ['.css', '.js'].includes(path.extname(target)));
     const bytes = cacheAsset && status === 200 ? await readCachedAsset(target) : await readFile(target);
+    if(status===200 && path.extname(target)==='.mp4' && request.headers.range){
+      const match=/^bytes=(\d+)-(\d*)$/.exec(request.headers.range);
+      const start=match?Number(match[1]):NaN,end=match&&match[2]?Math.min(Number(match[2]),bytes.length-1):bytes.length-1;
+      if(!Number.isSafeInteger(start)||start>end||start>=bytes.length){response.writeHead(416,{'Content-Range':`bytes */${bytes.length}`});return response.end();}
+      response.writeHead(206,{'Content-Type':'video/mp4','Accept-Ranges':'bytes','Content-Range':`bytes ${start}-${end}/${bytes.length}`,'Content-Length':end-start+1});return response.end(request.method==='HEAD'?undefined:bytes.subarray(start,end+1));
+    }
     response.writeHead(status, { 'Content-Type': types[path.extname(target)] || 'application/octet-stream', 'Content-Length': bytes.length, 'X-Content-Type-Options': 'nosniff', ...(path.extname(target) === '.html' ? { 'Cache-Control': 'no-cache' } : {}) });
     response.end(request.method === 'HEAD' ? undefined : bytes);
   } catch (error) {

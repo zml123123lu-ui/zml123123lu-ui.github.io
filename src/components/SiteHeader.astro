@@ -37,11 +37,19 @@ const isActive = (href: string) =>
       ))}
     </nav>
 
+    <details class="mobile-menu"><summary>目录</summary><nav aria-label="手机主导航">{navigation.map(item=><a href={item.href} aria-current={isActive(item.href)?'page':undefined}>{item.label}</a>)}</nav></details>
     <a class="pill" href="/search/">搜索</a>
   </div>
 </header>
 
+<script>
+const menu=document.querySelector<HTMLDetailsElement>('.mobile-menu');
+menu?.addEventListener('keydown',event=>{if(event.key==='Escape'){menu.open=false;menu.querySelector('summary')?.focus();}});
+document.addEventListener('click',event=>{if(menu?.open&&!menu.contains(event.target as Node))menu.open=false;});
+</script>
 <style>
+.mobile-menu{display:none;margin-left:auto;font:14px var(--ui)}.mobile-menu summary{cursor:pointer;padding:10px;list-style:none}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu nav{position:absolute;top:56px;left:0;right:0;padding:20px 24px;background:var(--bg);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.mobile-menu a[aria-current=page]{text-decoration:underline;text-underline-offset:6px}
+
   .topbar {
     position: sticky;
     top: 0;
@@ -114,7 +122,7 @@ const isActive = (href: string) =>
   }
 
   @media (max-width: 760px) {
-    .tbnav { display: none; }
-    .pill { margin-left: auto; }
+    .tbnav { display: none; }.mobile-menu{display:block}
+    .pill { margin-left: 0; }
   }
 </style>

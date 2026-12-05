@@ -1,4 +1,5 @@
 ---
+import ContentFilter from './ContentFilter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShelfNav from './ShelfNav.astro';
 import BookOrbit from './BookOrbit.astro';
@@ -22,13 +23,14 @@ const groups = kind === 'films' ? [
   <header class="heading"><h1 data-edit-kind={allBooks ? undefined : 'site'} data-edit-id={kind} data-edit-field="title">{pageTitle}</h1><p data-edit-kind="site" data-edit-id={kind} data-edit-field="intro">{intro}</p></header>
   {(kind === 'books' || kind === 'films') && <ShelfNav current={kind} />}
   {kind === 'books' && <div class="summary"><span class="mono dim">{items.length} 本书</span><a href={allBooks ? '/shelf/' : '/shelf/all/'}>{allBooks ? '返回环绕' : '查看全部书架'} →</a></div>}
+  {(allBooks || kind==='films') && <ContentFilter mode="reviews" />}
   {kind === 'books' && !allBooks && items.length ? <BookOrbit items={items} /> : items.length ? groups.filter(group=>group.items.length).map(group=><section class:list={{'film-section':kind==='films'}}>
    {group.name && kind !== 'films' && <header class="group-heading"><h2>{group.name}</h2><span class="mono dim">{group.items.length} 部</span></header>}
    {kind === 'films' ? <FilmReel items={group.items} label={group.name} /> : <div class:list={['entries',kind]}>{group.items.map((item,i)=>{
    const Tag=item.url?'a':'article';
    const external=!!item.url && !item.url.startsWith('/');
    const Heading=kind==='films'?'h3':'h2';
-   return <Tag class="entry" id={kind === 'books' ? item.id : undefined} href={item.url || undefined} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>
+   return <Tag data-filter-item="reviews" data-has-note={!!item.note?.trim()} class="entry" id={kind === 'books' ? item.id : undefined} href={item.url || undefined} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined}>
     <div class="entry-top"><span class="mono dim">{String(i+1).padStart(2,'0')}</span>{!['books','films'].includes(kind) && item.status && <span class="status">{item.status}</span>}{item.url && <span aria-hidden="true">{external?'↗':'→'}</span>}</div>
     {(item.cover || kind==='books') && <div class:list={{'book-face':kind==='books'}}>{item.cover ? <img class="cover" src={item.cover} alt={`${item.title}封面`} loading="lazy" referrerpolicy="no-referrer" /> : <span class="cover-placeholder">{item.title}</span>}</div>}
     <Heading data-edit-kind={kind} data-edit-id={item.id} data-edit-field="title">{item.title}</Heading>{item.subtitle && <p class="subtitle" data-edit-kind={kind} data-edit-id={item.id} data-edit-field="subtitle">{item.subtitle}</p>}

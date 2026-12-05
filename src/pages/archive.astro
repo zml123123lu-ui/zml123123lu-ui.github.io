@@ -1,4 +1,5 @@
 ---
+import ContentFilter from '../components/ContentFilter.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, fmtDate, categoryClass } from '../consts';
 import { getPosts } from '../utils/posts';
@@ -16,7 +17,8 @@ const years=[...new Set(entries.map(entry=>entry.date.getUTCFullYear()))].sort((
 ---
 <BaseLayout title="归档" section="归档" description={`${SITE.name}的文章与日常，按时间倒序。`}>
  <div class="wrap archive-page"><header class="hd"><h1>归档</h1><p>{posts.length} 篇文章 · {moments.length} 条日常</p></header>
- <div class="timeline">{years.map(({year,items})=><section class="year"><h2>{year}<span>{items.length} 条</span></h2>{[...new Set(items.map(entry=>entry.date.getUTCMonth()))].map(month=><section class="month"><h3>{String(month+1).padStart(2,'0')} 月</h3><ol>{items.filter(entry=>entry.date.getUTCMonth()===month).map(entry=><li class:list={{right:items.indexOf(entry)%2===1}}><a class="timeline-entry" href={entry.href}><time datetime={entry.date.toISOString().slice(0,10)}>{fmtDate(entry.date).slice(5)}</time><div class="text"><h4>{entry.title}</h4>{entry.subtitle&&<p class="post-subtitle">{entry.subtitle}</p>}<span class={`chip ${categoryClass(entry.category)}`}>{entry.category}</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>)}</ol></section>)}</section>)}</div>
+ <ContentFilter mode="archive" />
+ <div class="timeline">{years.map(({year,items})=><section class="year"><h2>{year}<span>{items.length} 条</span></h2>{[...new Set(items.map(entry=>entry.date.getUTCMonth()))].map(month=><section class="month"><h3>{String(month+1).padStart(2,'0')} 月</h3><ol>{items.filter(entry=>entry.date.getUTCMonth()===month).map(entry=><li data-filter-item={entry.category==='日常'?'moments':'posts'} class:list={{right:items.indexOf(entry)%2===1}}><a class="timeline-entry" href={entry.href}><time datetime={entry.date.toISOString().slice(0,10)}>{fmtDate(entry.date).slice(5)}</time><div class="text"><h4>{entry.title}</h4>{entry.subtitle&&<p class="post-subtitle">{entry.subtitle}</p>}<span class={`chip ${categoryClass(entry.category)}`}>{entry.category}</span></div><span class="arrow" aria-hidden="true">↗</span></a></li>)}</ol></section>)}</section>)}</div>
  {entries.length===0&&<p class="empty">还没有记录。</p>}
  </div>
 </BaseLayout>

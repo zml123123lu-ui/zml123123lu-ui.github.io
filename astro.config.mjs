@@ -21,7 +21,7 @@ export default defineConfig({
   },
 
   integrations: [
-    sitemap(),
+    sitemap({ filter: page => !/^\/(manage\/?|404(?:\.html|\/)?)$/.test(new URL(page).pathname) }),
     // forceLanguage 必加：不加的话中文会被逐字拆开建索引，搜索精度大跌。
     pagefind({ indexConfig: { forceLanguage: 'zh' } }),
   ],

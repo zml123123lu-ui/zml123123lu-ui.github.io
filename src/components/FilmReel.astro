@@ -8,7 +8,7 @@ const labels: Record<string,string> = {电影:"CINEMA",电视剧:"TV SERIES",番
  <div class="entries films">{items.map((item,i)=>{
   const Tag=item.url?'a':'article';
   const external=!!item.url && !item.url.startsWith('/');
-  return <Tag class="entry" id={item.id} href={item.url} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined} aria-label={item.url?`${item.title}，${item.subtitle || ''}，查看我的感受`:undefined}>
+  return <Tag data-filter-item="reviews" data-has-note={!!item.note?.trim()} class="entry" id={item.id} href={item.url} target={external?'_blank':undefined} rel={external?'noopener noreferrer':undefined} aria-label={item.url?`${item.title}，${item.subtitle || ''}，查看我的感受`:undefined}>
    <div class="poster-stage"><div class="poster-object">
     <div class="poster-front">{item.cover && <img class="cover" src={item.cover} alt={`${item.title}封面`} loading="lazy" referrerpolicy="no-referrer" />}<span class="reflection" aria-hidden="true"></span></div>
     <div class="poster-back" aria-hidden="true"><span class="back-index">{String(i+1).padStart(2,'0')}</span><span class="back-name">{item.title}</span><span class="back-year">{item.subtitle}</span><span class="back-sign">JIANJI / {labels[item.group || "电影"] || "CINEMA"}</span></div>
@@ -73,11 +73,12 @@ for(const root of document.querySelectorAll<HTMLElement>('.film-reel')) {
  const update=()=>{
   const editing=document.body.classList.contains('editing-page');
   animations.forEach(({entry,turn,shine,faces})=>{
-   const active=wanted&&visible&&!document.hidden&&!editing&&!entry.matches(':hover,:focus-within');
+   const active=!entry.hidden&&wanted&&visible&&!document.hidden&&!editing&&!entry.matches(':hover,:focus-within');
    for(const animation of [turn,shine,...faces])active?animation.play():animation.pause();
   });
   button.textContent=wanted?'暂停动画':'播放动画';button.setAttribute('aria-pressed',String(wanted));
  };
+ document.addEventListener('catalogfilter',update);
  button.hidden=false;button.addEventListener('click',()=>{wanted=!wanted;update()});
  for(const event of ['pointerover','pointerout','focusin','focusout'])root.addEventListener(event,()=>queueMicrotask(update));
  document.addEventListener('visibilitychange',update);

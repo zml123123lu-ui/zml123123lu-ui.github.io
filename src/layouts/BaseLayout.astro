@@ -51,7 +51,7 @@ const ogImageAbs = ogImage ? new URL(ogImage, siteOrigin).href : undefined;
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    {Astro.url.pathname.startsWith('/404') ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} · RSS`} href="/rss.xml" />

@@ -1,0 +1,34 @@
+---
+const {mode}=Astro.props;
+const choices=mode==='archive'?[['all','全部'],['posts','写作'],['moments','日常']]:[['all','全部'],['notes','已写感受']];
+---
+<nav class="content-filter" data-mode={mode} aria-label={mode==='archive'?'时间线筛选':'感受筛选'} hidden>{choices.map(([value,label])=><button type="button" data-filter={value} aria-pressed={value==='all'}>{label}</button>)}</nav>
+<p class="filter-empty" hidden>还没有写下感受。</p>
+<script>
+const filter=document.querySelector<HTMLElement>('.content-filter');
+if(filter){
+ const buttons=[...filter.querySelectorAll<HTMLButtonElement>('button')];
+ const apply=()=>{
+  const value=new URL(location.href).searchParams.get('filter')||'all';
+  const selected=buttons.some(b=>b.dataset.filter===value)?value:'all';
+  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));
+  const items=[...document.querySelectorAll<HTMLElement>('[data-filter-item]')];
+  items.forEach(e=>e.hidden=selected!=='all'&&(selected==='notes'?e.dataset.hasNote!=='true':e.dataset.filterItem!==selected));
+  document.querySelectorAll<HTMLElement>('.film-section,.month,.year').forEach(group=>group.hidden=![...group.querySelectorAll<HTMLElement>('[data-filter-item]')].some(e=>!e.hidden));
+  document.querySelectorAll<HTMLElement>('.year').forEach(year=>{
+   const shown=[...year.querySelectorAll<HTMLElement>('[data-filter-item]')].filter(e=>!e.hidden);
+   shown.forEach((e,i)=>e.classList.toggle('right',i%2===1));
+   const count=year.querySelector('h2 span');if(count)count.textContent=`${shown.length} 条`;
+  });
+  const empty=document.querySelector<HTMLElement>('.filter-empty');if(empty)empty.hidden=items.some(e=>!e.hidden);
+  document.dispatchEvent(new Event('catalogfilter'));
+ };
+ buttons.forEach(button=>button.onclick=()=>{const url=new URL(location.href);if(button.dataset.filter==='all')url.searchParams.delete('filter');else url.searchParams.set('filter',button.dataset.filter!);history.pushState({},'',url);apply()});
+ addEventListener('popstate',apply);filter.hidden=false;apply();
+ document.addEventListener('click',event=>{const link=(event.target as Element).closest<HTMLAnchorElement>('a.entry');if(link&&/^\/(shelf|films)\//.test(link.pathname))try{sessionStorage.setItem('jianji:return:'+link.pathname,location.pathname+location.search+'#'+link.id)}catch{}});
+}
+</script>
+<style>
+.content-filter{display:flex;gap:24px;padding:18px 0;font:14px var(--ui)}.content-filter[hidden],.filter-empty[hidden]{display:none}.content-filter button{background:none;border:0;border-bottom:1px solid transparent;padding:8px 0;color:var(--ink);font:inherit;cursor:pointer}.content-filter button[aria-pressed=true]{border-bottom-color:var(--ink)}.content-filter button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}.filter-empty{padding:30px 0;font:16px var(--song)}
+:global([data-filter-item][hidden]),:global(.film-section[hidden]),:global(.month[hidden]),:global(.year[hidden]){display:none!important}
+</style>
